@@ -46,4 +46,8 @@ spring:
           uri: lb://utilisateur-service
           predicates:
             - Path=/api/profils/**
+        - id: utilisateur-droit
+          uri: lb://utilisateur-service
+          predicates:
+            - Path=/api/droits/**
 
