@@ -55,3 +55,15 @@ spring:
           predicates:
             - Path=/api/droits/**
 
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:4200"
+              - "https://frontend-gestion-taches.onrender.com"
+            allowedMethods:
+              - "*"
+            allowedHeaders:
+              - "*"
+            allowCredentials: true
+
