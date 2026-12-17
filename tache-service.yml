@@ -3,9 +3,9 @@ spring:
     name: tache-service
     
   datasource:
-    url: jdbc:postgresql://localhost:5432/gestion-tache
-    username: dashroot
-    password: dashroot
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/gestion-tache}
+    username: ${SPRING_DATASOURCE_USERNAME:dashroot}
+    password: ${SPRING_DATASOURCE_PASSWORD:dashroot}
     driver-class-name: org.postgresql.Driver
 
   jpa:
@@ -21,9 +21,16 @@ server:
 
 # Eureka
 eureka:
+  instance:
+    hostname: ${EUREKA_INSTANCE_HOSTNAME:localhost}
+    prefer-ip-address: false
+    non-secure-port: ${EUREKA_INSTANCE_NON_SECURE_PORT:8081}
+    secure-port-enabled: ${EUREKA_INSTANCE_SECURE_PORT_ENABLED:false}
+    secure-port: ${EUREKA_INSTANCE_SECURE_PORT:443}
+    
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8761/eureka/}
     register-with-eureka: true
     fetch-registry: true
 
