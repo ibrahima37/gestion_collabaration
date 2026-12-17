@@ -3,9 +3,9 @@ spring:
     name: utilisateur-service
     
   datasource:
-    url: jdbc:postgresql://localhost:5432/gestion-utilisateur
-    username: dashroot
-    password: dashroot
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/gestion-utilisateur}
+    username: ${SPRING_DATASOURCE_USERNAME:dashroot}
+    password: ${SPRING_DATASOURCE_PASSWORD:dashroot}
     driver-class-name: org.postgresql.Driver
 
   jpa:
@@ -29,9 +29,16 @@ spring.mail.properties.mail.smtp.starttls.enable: true
 
 # Eureka
 eureka:
+  instance:
+    hostname: ${EUREKA_INSTANCE_HOSTNAME:localhost}
+    prefer-ip-address: false
+    non-secure-port: ${EUREKA_INSTANCE_NON_SECURE_PORT:8082}
+    secure-port-enabled: ${EUREKA_INSTANCE_SECURE_PORT_ENABLED:false}
+    secure-port: ${EUREKA_INSTANCE_SECURE_PORT:443}
+    
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8761/eureka/}
     register-with-eureka: true
     fetch-registry: true
 
